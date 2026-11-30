@@ -109,6 +109,13 @@ Or set **Shazao: Executable Path** (`shazao.executablePath`) — environment var
 
 Windows 10 / 11 and Shazao: <https://github.com/yakoye/Shazao-markdown/releases/latest>.
 
+## 发布到扩展市场 · Publishing to the Marketplace
+
+1. 在 <https://marketplace.visualstudio.com/manage> 用微软账号建一个发布者（publisher），ID 用 `yakoye`，与 `package.json` 里的 `publisher` 一致。
+   Create a publisher at that page with the ID `yakoye` (as `publisher` in `package.json`).
+2. 在那个页面选 **New extension ▸ Visual Studio Code**，上传 `.vsix`。审核通过后，别人在 VS Code 的「扩展」视图里搜索 `Shazao` 就能安装。
+   Choose **New extension ▸ Visual Studio Code** and upload the `.vsix`; once it is checked, anyone finds it by searching `Shazao`.
+
 ## 开发 · Development
 
 - 测试 / tests: `node test/shazao.test.js`（没有 Node 时 / without Node: `set ELECTRON_RUN_AS_NODE=1` 后用 VS Code 的 `Code.exe` 运行）
