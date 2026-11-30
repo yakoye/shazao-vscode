@@ -1,0 +1,6 @@
+.github/**
+tools/**
+test/**
+dist/**
+.gitignore
+**/*.vsix

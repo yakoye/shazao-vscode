@@ -1,0 +1,8 @@
+{
+  "description": "Open the Markdown file you are editing in Shazao, a fast native Windows Markdown editor.",
+  "command.open": "Open in Shazao",
+  "command.openLocked": "Open in Shazao (read-only)",
+  "command.chooseExecutable": "Choose the Shazao program…",
+  "config.executablePath": "The full path of `Shazao-markdown.exe` (or its folder). Empty: found by itself — where Shazao registered itself, else `%LOCALAPPDATA%\\Programs\\Shazao`, `Downloads\\yakoye-release\\Shazao-markdown`, `Program Files\\Shazao`, the Microsoft Store version.",
+  "config.saveBeforeOpen": "Save the file before opening it in Shazao, so Shazao shows what you typed."
+}

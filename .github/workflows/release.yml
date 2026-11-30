@@ -1,0 +1,32 @@
+name: release
+
+# A tag v0.1.0 (and so on): the tests run, vsce packages the extension, the .vsix is attached to a GitHub release.
+# Publishing to the Marketplace is not done here (it needs the publisher's token): upload the .vsix there, or add
+# `npx @vscode/vsce publish -p ${{ secrets.VSCE_PAT }}` once a token is stored.
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node test/shazao.test.js
+      - run: npx --yes @vscode/vsce@3 package --out shazao-vscode.vsix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shazao-vscode
+          path: shazao-vscode.vsix
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: shazao-vscode.vsix

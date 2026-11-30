@@ -1,0 +1,8 @@
+{
+  "description": "把正在编辑的 Markdown 文件在沙枣（Shazao，原生 Windows Markdown 编辑器）中打开。",
+  "command.open": "在 Shazao 中打开",
+  "command.openLocked": "在 Shazao 中只读打开",
+  "command.chooseExecutable": "选择 Shazao 程序…",
+  "config.executablePath": "`Shazao-markdown.exe` 的完整路径（或它所在的文件夹）。留空时自动查找：Shazao 在系统里登记的位置，否则 `%LOCALAPPDATA%\\Programs\\Shazao`、`下载\\yakoye-release\\Shazao-markdown`、`Program Files\\Shazao`、应用商店版。",
+  "config.saveBeforeOpen": "在 Shazao 中打开前先保存文件，让 Shazao 显示刚输入的内容。"
+}

@@ -1,0 +1,70 @@
+{
+  "name": "shazao-vscode",
+  "displayName": "Shazao Markdown",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "yakoye",
+  "license": "MIT",
+  "icon": "media/shazao.png",
+  "repository": { "type": "git", "url": "https://github.com/yakoye/shazao-vscode.git" },
+  "homepage": "https://github.com/yakoye/Shazao-markdown",
+  "bugs": { "url": "https://github.com/yakoye/shazao-vscode/issues" },
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Other"],
+  "keywords": ["markdown", "shazao", "沙枣", "editor", "windows"],
+  "os": ["win32"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "shazao.open",
+        "title": "%command.open%",
+        "category": "Shazao",
+        "icon": { "light": "media/open-light.svg", "dark": "media/open-dark.svg" }
+      },
+      { "command": "shazao.openLocked", "title": "%command.openLocked%", "category": "Shazao" },
+      { "command": "shazao.chooseExecutable", "title": "%command.chooseExecutable%", "category": "Shazao" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "shazao.open", "when": "resourceLangId == markdown && resourceScheme == file", "group": "navigation@90" }
+      ],
+      "editor/title/context": [
+        { "command": "shazao.open", "when": "resourceScheme == file && resourceExtname =~ /^\\.(md|markdown|mdown|mkd|mkdn|mdx|txt|csv|tsv|tab|json|ya?ml|toml|ini|log|xml|html?)$/i", "group": "shazao@1" }
+      ],
+      "editor/context": [
+        { "command": "shazao.open", "when": "resourceLangId == markdown && resourceScheme == file", "group": "navigation@90" }
+      ],
+      "explorer/context": [
+        { "command": "shazao.open", "when": "!explorerResourceIsFolder && resourceExtname =~ /^\\.(md|markdown|mdown|mkd|mkdn|mdx|txt|csv|tsv|tab|json|ya?ml|toml|ini|log|xml|html?)$/i", "group": "navigation@90" },
+        { "command": "shazao.openLocked", "when": "!explorerResourceIsFolder && resourceExtname =~ /^\\.(md|markdown|mdown|mkd|mkdn|mdx)$/i", "group": "navigation@91" }
+      ],
+      "commandPalette": [
+        { "command": "shazao.open", "when": "resourceScheme == file" },
+        { "command": "shazao.openLocked", "when": "resourceScheme == file" }
+      ]
+    },
+    "keybindings": [
+      { "command": "shazao.open", "key": "ctrl+alt+m", "when": "editorTextFocus && resourceLangId == markdown" }
+    ],
+    "configuration": {
+      "title": "Shazao",
+      "properties": {
+        "shazao.executablePath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.executablePath%"
+        },
+        "shazao.saveBeforeOpen": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.saveBeforeOpen%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/shazao.test.js"
+  }
+}
