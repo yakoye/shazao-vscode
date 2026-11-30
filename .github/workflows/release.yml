@@ -21,12 +21,12 @@ jobs:
         with:
           node-version: 20
       - run: node test/shazao.test.js
-      - run: npx --yes @vscode/vsce@3 package --out shazao-vscode.vsix
+      - run: npx --yes @vscode/vsce@3 package  # shazao-vscode-<version>.vsix
       - uses: actions/upload-artifact@v4
         with:
           name: shazao-vscode
-          path: shazao-vscode.vsix
+          path: '*.vsix'
       - if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: shazao-vscode.vsix
+          files: '*.vsix'
